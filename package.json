@@ -16,6 +16,7 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
+    "googleapis": "^171.4.0",
     "zod": "^3.23.8"
   },
   "devDependencies": {
