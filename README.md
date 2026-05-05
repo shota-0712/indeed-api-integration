@@ -52,32 +52,32 @@ IndeedAPI/                 ← GOOGLE_DRIVE_ROOT_FOLDER_ID
 
 実値ゼロのテンプレートは `.env.example` に置く (Issue 2 で作成)。
 
-| 変数名 | 用途 |
-| --- | --- |
-| `INDEED_CLIENT_ID` | Indeed OAuth クライアントID |
-| `INDEED_CLIENT_SECRET` | Indeed OAuth クライアントシークレット |
-| `INDEED_EMPLOYER_ID` | Indeed の employer 識別子 |
-| `GOOGLE_DRIVE_ROOT_FOLDER_ID` | `IndeedAPI` フォルダの folder ID |
-| `GOOGLE_DRIVE_CSV_FOLDER_NAME` | 既定 `csv` |
-| `GOOGLE_DRIVE_JSON_FOLDER_NAME` | 既定 `json` |
-| `TIMEZONE` | 既定 `Asia/Tokyo` (レポート対象日の解釈に使用) |
-| `REPORT_VERSION` | 既定 `8` (ファイル名と Indeed API の version) |
-| `MAX_POLL_ATTEMPTS` | レポート生成完了までのポーリング上限 (既定 `20`) |
-| `POLL_INITIAL_DELAY_MS` | ポーリング初期待機 ms (既定 `5000`) |
-| `POLL_MAX_DELAY_MS` | ポーリング最大待機 ms (既定 `60000`) |
+| 変数名                          | 用途                                             |
+| ------------------------------- | ------------------------------------------------ |
+| `INDEED_CLIENT_ID`              | Indeed OAuth クライアントID                      |
+| `INDEED_CLIENT_SECRET`          | Indeed OAuth クライアントシークレット            |
+| `INDEED_EMPLOYER_ID`            | Indeed の employer 識別子                        |
+| `GOOGLE_DRIVE_ROOT_FOLDER_ID`   | `IndeedAPI` フォルダの folder ID                 |
+| `GOOGLE_DRIVE_CSV_FOLDER_NAME`  | 既定 `csv`                                       |
+| `GOOGLE_DRIVE_JSON_FOLDER_NAME` | 既定 `json`                                      |
+| `TIMEZONE`                      | 既定 `Asia/Tokyo` (レポート対象日の解釈に使用)   |
+| `REPORT_VERSION`                | 既定 `8` (ファイル名と Indeed API の version)    |
+| `MAX_POLL_ATTEMPTS`             | レポート生成完了までのポーリング上限 (既定 `20`) |
+| `POLL_INITIAL_DELAY_MS`         | ポーリング初期待機 ms (既定 `5000`)              |
+| `POLL_MAX_DELAY_MS`             | ポーリング最大待機 ms (既定 `60000`)             |
 
 Indeed の認証情報は Cloud Run Job 環境では **Secret Manager** 経由で注入する想定 (Issue 6)。
 
 ## 開発 Issue 一覧
 
-| # | タイトル | フェーズ | ステータス |
-| --- | --- | --- | --- |
-| 1 | 設計ドキュメント整備 | Phase 1 | 着手中 |
-| 2 | TypeScript 基盤整備 | Phase 1 | 未着手 |
-| 3 | Google Drive 保存処理 | Phase 1 | 未着手 |
-| 4 | Indeed Sponsored Jobs API 接続 | Phase 2 | **認証情報待ち** |
-| 5 | Job 全体の結合 | Phase 2 | **認証情報待ち** |
-| 6 | Cloud Run Job 化・運用手順整備 | Phase 2 | **認証情報待ち** |
+| #   | タイトル                       | フェーズ | ステータス       |
+| --- | ------------------------------ | -------- | ---------------- |
+| 1   | 設計ドキュメント整備           | Phase 1  | 着手中           |
+| 2   | TypeScript 基盤整備            | Phase 1  | 未着手           |
+| 3   | Google Drive 保存処理          | Phase 1  | 未着手           |
+| 4   | Indeed Sponsored Jobs API 接続 | Phase 2  | **認証情報待ち** |
+| 5   | Job 全体の結合                 | Phase 2  | **認証情報待ち** |
+| 6   | Cloud Run Job 化・運用手順整備 | Phase 2  | **認証情報待ち** |
 
 詳細は [docs/issues.md](docs/issues.md) と GitHub Issues を参照。
 

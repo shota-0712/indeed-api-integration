@@ -9,14 +9,14 @@ Indeed Sponsored Jobs API から日次広告レポート CSV を取得し、Goog
 
 このプロジェクトの責務は **「Indeed → CSV → Drive 保存」** までで明確に止める。
 
-| 工程 | 担当 |
-| --- | --- |
-| Indeed Sponsored Jobs API からのレポート取得 | **本プロジェクト** |
-| レポート CSV の Google Drive 保存 | **本プロジェクト** |
-| 保存ごとの manifest JSON 生成・保存 | **本プロジェクト** |
-| Drive → BigQuery 取り込み | **対象外** (既存連携) |
-| BigQuery テーブルのスキーマ管理 | **対象外** (既存連携) |
-| ダッシュボード・レポーティング | **対象外** |
+| 工程                                         | 担当                  |
+| -------------------------------------------- | --------------------- |
+| Indeed Sponsored Jobs API からのレポート取得 | **本プロジェクト**    |
+| レポート CSV の Google Drive 保存            | **本プロジェクト**    |
+| 保存ごとの manifest JSON 生成・保存          | **本プロジェクト**    |
+| Drive → BigQuery 取り込み                    | **対象外** (既存連携) |
+| BigQuery テーブルのスキーマ管理              | **対象外** (既存連携) |
+| ダッシュボード・レポーティング               | **対象外**            |
 
 責務を分けることで、Indeed 側の仕様変更と BigQuery 側の取り込み仕様変更を独立に扱える。
 manifest JSON はこの責務境界を跨いだ **連絡役** として置く (詳細は後述)。
@@ -123,7 +123,7 @@ manifest JSON は「Indeed → Drive」と「Drive → BigQuery」を分離す�
   "row_count": 123,
   "fetched_at": "2026-05-05T05:00:00+09:00",
   "status": "success",
-  "error_message": null
+  "error_message": null,
 }
 ```
 
@@ -135,37 +135,37 @@ manifest JSON は「Indeed → Drive」と「Drive → BigQuery」を分離す�
 
 ## Cloud Run Job 構成 (Phase 2 で確定)
 
-| 項目 | 想定値 |
-| --- | --- |
-| ランタイム | Node.js 22 LTS |
-| メモリ | 512 MiB (CSV サイズ次第で増やす) |
-| CPU | 1 |
-| Task timeout | 30 分 (Indeed のレポート生成が遅い場合に備え) |
-| Max retries | 1 (Job レベル。アプリ側でも retry する) |
-| Service Account | `indeed-report-job@<project>.iam.gserviceaccount.com` |
-| Secrets | `INDEED_CLIENT_ID`, `INDEED_CLIENT_SECRET` (Secret Manager 経由) |
-| Env | folder ID、version、TZ などの非機密値 |
+| 項目            | 想定値                                                           |
+| --------------- | ---------------------------------------------------------------- |
+| ランタイム      | Node.js 22 LTS                                                   |
+| メモリ          | 512 MiB (CSV サイズ次第で増やす)                                 |
+| CPU             | 1                                                                |
+| Task timeout    | 30 分 (Indeed のレポート生成が遅い場合に備え)                    |
+| Max retries     | 1 (Job レベル。アプリ側でも retry する)                          |
+| Service Account | `indeed-report-job@<project>.iam.gserviceaccount.com`            |
+| Secrets         | `INDEED_CLIENT_ID`, `INDEED_CLIENT_SECRET` (Secret Manager 経由) |
+| Env             | folder ID、version、TZ などの非機密値                            |
 
 Cloud Scheduler は OIDC トークン付きで Job の `:run` API を叩く。
 具体的な `gcloud` コマンドは [Issue 6](https://github.com/shota-0712/indeed-api-integration/issues/6) で `docs/runbook.md` にまとめる。
 
 ## エラー処理方針
 
-| 失敗箇所 | 挙動 |
-| --- | --- |
-| env の不足 | 起動直後に zod エラーで exit 1 (Drive 書き込みなし) |
-| Indeed API (4xx) | retry せず、`status: "failed"` の manifest を Drive に保存して exit 1 |
-| Indeed API (5xx, 429) | exponential backoff + jitter で retry。上限超過で failed manifest 保存 |
-| ポーリング上限超過 | `status: "failed"` で manifest 保存 |
-| Drive 書き込み失敗 | retry。リトライ尽きたら exit 1 (manifest が書けない場合は二重書きしない) |
+| 失敗箇所              | 挙動                                                                     |
+| --------------------- | ------------------------------------------------------------------------ |
+| env の不足            | 起動直後に zod エラーで exit 1 (Drive 書き込みなし)                      |
+| Indeed API (4xx)      | retry せず、`status: "failed"` の manifest を Drive に保存して exit 1    |
+| Indeed API (5xx, 429) | exponential backoff + jitter で retry。上限超過で failed manifest 保存   |
+| ポーリング上限超過    | `status: "failed"` で manifest 保存                                      |
+| Drive 書き込み失敗    | retry。リトライ尽きたら exit 1 (manifest が書けない場合は二重書きしない) |
 
 ## 将来の Phase 2 で着手する範囲
 
-| Issue | 内容 |
-| --- | --- |
-| 4 | Indeed API クライアント (OAuth + submit + poll + download) |
-| 5 | Job 結合 (`runDailyReport()`) |
-| 6 | Cloud Run Job 化、Cloud Scheduler、運用 runbook |
+| Issue | 内容                                                       |
+| ----- | ---------------------------------------------------------- |
+| 4     | Indeed API クライアント (OAuth + submit + poll + download) |
+| 5     | Job 結合 (`runDailyReport()`)                              |
+| 6     | Cloud Run Job 化、Cloud Scheduler、運用 runbook            |
 
 これらは Indeed の `client_id` / `client_secret` / `employer_id` 入手後に着手する。
 入手前にダミー値で実装を始めない (実レスポンス構造とのズレを避けるため)。

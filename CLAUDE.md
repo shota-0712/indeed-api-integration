@@ -98,15 +98,15 @@ docker build -t indeed-api-integration .
 
 ## ドキュメントの位置づけ
 
-| ファイル | 内容 |
-| --- | --- |
-| `README.md` | 入口。何のプロジェクトか・どう動かすか |
-| `CLAUDE.md` | 本ファイル。実装ルール |
-| `docs/design.md` | アーキテクチャと責務境界 |
-| `docs/drive-layout.md` | Drive のフォルダ構成・命名規則 |
-| `docs/issues.md` | Issue 1〜6 の進捗と依存関係 |
-| `docs/setup-drive.md` | Drive 側のフォルダ・サービスアカウント設定手順 (Issue 3 で作成) |
-| `docs/indeed-csv-schema.md` | Indeed が返す CSV のヘッダ仕様 (Issue 4 で作成) |
-| `docs/runbook.md` | Cloud Run Job の運用手順 (Issue 6 で作成) |
+| ファイル                    | 内容                                                            |
+| --------------------------- | --------------------------------------------------------------- |
+| `README.md`                 | 入口。何のプロジェクトか・どう動かすか                          |
+| `CLAUDE.md`                 | 本ファイル。実装ルール                                          |
+| `docs/design.md`            | アーキテクチャと責務境界                                        |
+| `docs/drive-layout.md`      | Drive のフォルダ構成・命名規則                                  |
+| `docs/issues.md`            | Issue 1〜6 の進捗と依存関係                                     |
+| `docs/setup-drive.md`       | Drive 側のフォルダ・サービスアカウント設定手順 (Issue 3 で作成) |
+| `docs/indeed-csv-schema.md` | Indeed が返す CSV のヘッダ仕様 (Issue 4 で作成)                 |
+| `docs/runbook.md`           | Cloud Run Job の運用手順 (Issue 6 で作成)                       |
 
 ドキュメントとコードがズレたら **コードを直すかドキュメントを直す**。放置しない。
