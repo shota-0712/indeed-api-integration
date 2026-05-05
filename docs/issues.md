@@ -40,7 +40,7 @@ Issue 3 (Drive保存) ──┤  ← Phase 1 完了
 - 目的: Cloud Run Job で動かす TypeScript プロジェクトの土台を作る
 - 主成果物: `package.json`, `tsconfig.json`, `eslint.config.js`, `Dockerfile`, `.env.example`, `src/config.ts`, `src/utils/*`, `src/domain/*`, テスト一式
 - DoD: `npm run lint` / `npm run test` / `npm run build` / `docker build` が通る
-- ステータス: **未着手** (Issue 1 完了後)
+- ステータス: **完了** (PR #8)
 
 ### Issue 3: Google Drive 保存処理
 
