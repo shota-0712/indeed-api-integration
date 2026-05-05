@@ -27,10 +27,10 @@ IndeedAPI/                 ← 親フォルダ。folder ID を GOOGLE_DRIVE_ROOT
 
 ## ファイル命名規則
 
-| 種類 | パターン | 例 |
-| --- | --- | --- |
-| CSV | `indeed_sponsored_jobs_YYYYMMDD_v{REPORT_VERSION}.csv` | `indeed_sponsored_jobs_20260505_v8.csv` |
-| JSON | `manifest_YYYYMMDD_v{REPORT_VERSION}.json` | `manifest_20260505_v8.json` |
+| 種類 | パターン                                               | 例                                      |
+| ---- | ------------------------------------------------------ | --------------------------------------- |
+| CSV  | `indeed_sponsored_jobs_YYYYMMDD_v{REPORT_VERSION}.csv` | `indeed_sponsored_jobs_20260505_v8.csv` |
+| JSON | `manifest_YYYYMMDD_v{REPORT_VERSION}.json`             | `manifest_20260505_v8.json`             |
 
 - `YYYYMMDD` はレポート対象日 (JST)
 - `REPORT_VERSION` は env (`REPORT_VERSION`) の値。既定 `8`
@@ -41,10 +41,10 @@ IndeedAPI/                 ← 親フォルダ。folder ID を GOOGLE_DRIVE_ROOT
 
 同じ日付で再実行された場合、**ファイル名は同一・fileId も同一のまま中身だけ更新** される。
 
-| 状態 | 振る舞い |
-| --- | --- |
+| 状態               | 振る舞い                                    |
+| ------------------ | ------------------------------------------- |
 | 同名ファイルが既存 | `files.update` で メディア差し替え (上書き) |
-| 同名ファイルなし | `files.create` で新規作成 |
+| 同名ファイルなし   | `files.create` で新規作成                   |
 
 これにより:
 
